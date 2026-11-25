@@ -1,0 +1,15 @@
+[package]
+name = "qtip-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CLI for QTIP trellis-coded quantization and bitshift decode benchmarks"
+
+[[bin]]
+name = "qtip"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+qtip-core = { path = "../qtip-core" }

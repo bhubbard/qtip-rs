@@ -1,0 +1,10 @@
+[package]
+name = "qtip-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust QTIP trellis-coded LLM quantization with bitshift decoders and Viterbi search"
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
