@@ -8,3 +8,6 @@ description = "Pure-Rust QTIP trellis-coded LLM quantization with bitshift decod
 [dependencies]
 serde.workspace = true
 thiserror.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

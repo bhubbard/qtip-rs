@@ -235,3 +235,19 @@ mod tests {
         assert!(mse < 0.15, "Viterbi MSE too high: {mse}");
     }
 }
+
+#[cfg(kani)]
+mod kani_proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn verify_bitshift_decoders_finite_all_u32() {
+        let x: u32 = kani::any();
+        let d1 = decode_1mad(x);
+        let d2 = decode_2mad(x);
+        let d3 = decode_3inst(x);
+        assert!(d1.is_finite());
+        assert!(d2.is_finite());
+        assert!(d3.is_finite());
+    }
+}
